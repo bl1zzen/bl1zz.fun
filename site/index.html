@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bl1zz.fun — смешные видео</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --panel: #131722;
+      --panel-2: #1a2030;
+      --text: #eef2ff;
+      --muted: #9aa5be;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --danger: #ff5c7a;
+      --ok: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--panel);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .tab.active {
+      background: var(--panel-2);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(124, 92, 255, 0.45);
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    p.sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button.btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button.primary {
+      border: 0;
+      background: linear-gradient(90deg, var(--accent), #5b8cff);
+      color: #fff;
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      min-height: 1.3em;
+    }
+
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--danger); }
+
+    .player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #07090e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta strong { color: var(--text); }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 26px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">bl1zz.fun</div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="submit" role="tab">Отправить видео</button>
+        <button class="tab" data-tab="watch" role="tab">Просмотр видео</button>
+      </nav>
+    </header>
+
+    <section id="tab-submit" class="card">
+      <h1>Привет, отправьте мне смешные видео, а я их посмотрю</h1>
+      <p class="sub">Кидай ссылку на YouTube и укажи, от кого она — запись сразу улетит в Firebase Realtime Database.</p>
+
+      <form id="video-form">
+        <label for="yt-url">Ссылка на YouTube</label>
+        <input id="yt-url" type="url" required placeholder="https://www.youtube.com/watch?v=... или https://youtu.be/..." />
+
+        <label for="author-name">От кого</label>
+        <input id="author-name" type="text" maxlength="60" placeholder="Например: Близзен" />
+
+        <div class="row">
+          <button class="btn primary" type="submit" id="submit-btn">Отправить</button>
+        </div>
+        <div class="status" id="submit-status"></div>
+      </form>
+    </section>
+
+    <section id="tab-watch" class="card hidden">
+      <div class="meta">
+        <div>От кого: <strong id="current-author">—</strong></div>
+        <div>Очередь: <strong id="queue-counter">0 / 0</strong></div>
+      </div>
+
+      <div class="player-box" id="player-box">
+        <iframe id="yt-frame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="prev-btn" type="button">Вернуться назад</button>
+        <button class="btn primary" id="next-btn" type="button">Пропустить</button>
+        <a class="btn" id="open-browser-btn" href="#" target="_blank" rel="noopener noreferrer">Открыть в браузере</a>
+      </div>
+      <div class="status" id="watch-status"></div>
+    </section>
+  </div>
+
+  <footer>
+    bl1zzen-soft (C) все права не защищены, сделано bl1zzen и google gemini with ❤️
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getDatabase, ref, push, query, orderByChild, onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+    // Замени на конфиг из Firebase Console -> Project settings -> General
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "YOUR_PROJECT",
+      storageBucket: "YOUR_PROJECT.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const videosRef = ref(db, "videos");
+
+    function extractYouTubeId(rawUrl) {
+      try {
+        const u = new URL(rawUrl.trim());
+        if (!["http:", "https:"].includes(u.protocol)) return null;
+        if (u.hostname === "youtu.be") {
+          const id = u.pathname.slice(1).split("/")[0];
+          return id || null;
+        }
+        if (u.hostname.endsWith("youtube.com")) {
+          if (u.pathname === "/watch") return u.searchParams.get("v");
+          if (u.pathname.startsWith("/shorts/") || u.pathname.startsWith("/embed/")) {
+            return u.pathname.split("/")[2] || null;
+          }
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
+    // Переключение вкладок
+    const tabs = document.querySelectorAll(".tab");
+    const submitSec = document.getElementById("tab-submit");
+    const watchSec = document.getElementById("tab-watch");
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        const isWatch = btn.dataset.tab === "watch";
+        submitSec.classList.toggle("hidden", isWatch);
+        watchSec.classList.toggle("hidden", !isWatch);
+      });
+    });
+
+    // Отправка формы
+    const form = document.getElementById("video-form");
+    const urlInput = document.getElementById("yt-url");
+    const authorInput = document.getElementById("author-name");
+    const submitBtn = document.getElementById("submit-btn");
+    const submitStatus = document.getElementById("submit-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitStatus.className = "status";
+      submitStatus.textContent = "";
+
+      const url = urlInput.value.trim();
+      const author = (authorInput.value.trim() || "Аноним").slice(0, 60);
+      const ytId = extractYouTubeId(url);
+
+      if (!ytId) {
+        submitStatus.className = "status err";
+        submitStatus.textContent = "Нужна корректная ссылка на YouTube (watch, shorts или youtu.be).";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        await push(videosRef, {
+          url,
+          author,
+          createdAt: Date.now()
+        });
+        urlInput.value = "";
+        submitStatus.className = "status ok";
+        submitStatus.textContent = "Отправлено в Realtime Database!";
+      } catch (err) {
+        submitStatus.className = "status err";
+        submitStatus.textContent = "Ошибка записи: " + err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Просмотр очереди
+    let playlist = [];
+    let currentId = null;
+
+    const authorEl = document.getElementById("current-author");
+    const counterEl = document.getElementById("queue-counter");
+    const frameEl = document.getElementById("yt-frame");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const openBtn = document.getElementById("open-browser-btn");
+    const watchStatus = document.getElementById("watch-status");
+
+    function renderCurrent() {
+      if (!playlist.length) {
+        authorEl.textContent = "—";
+        counterEl.textContent = "0 / 0";
+        frameEl.removeAttribute("src");
+        openBtn.setAttribute("href", "#");
+        openBtn.setAttribute("aria-disabled", "true");
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        watchStatus.textContent = "Видео пока нет — отправь первое на вкладке «Отправить видео».";
+        return;
+      }
+
+      let idx = playlist.findIndex((item) => item.id === currentId);
+      if (idx === -1) idx = 0;
+      currentId = playlist[idx].id;
+
+      const item = playlist[idx];
+      const ytId = extractYouTubeId(item.url);
+
+      authorEl.textContent = item.author || "Аноним";
+      counterEl.textContent = `${idx + 1} / ${playlist.length}`;
+      openBtn.href = item.url;
+      openBtn.removeAttribute("aria-disabled");
+
+      if (ytId) {
+        frameEl.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}`;
+        watchStatus.textContent = "";
+      } else {
+        frameEl.removeAttribute("src");
+        watchStatus.textContent = "Не удалось встроить видео — открой по кнопке в браузере.";
+      }
+
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= playlist.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      const idx = playlist.findIndex((item) => item.id === currentId);
+      if (idx > 0) {
+        currentId = playlist[idx - 1].id;
+        renderCurrent();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const idx = playlist.findIndex((item) => item.id === currentId);
+      if (idx >= 0 && idx < playlist.length - 1) {
+        currentId = playlist[idx + 1].id;
+        renderCurrent();
+      }
+    });
+
+    onValue(query(videosRef, orderByChild("createdAt")), (snapshot) => {
+      const raw = snapshot.val() || {};
+      playlist = Object.entries(raw)
+        .map(([id, val]) => ({ id, ...val }))
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      if (!currentId && playlist.length) {
+        currentId = playlist[0].id;
+      }
+      renderCurrent();
+    }, (err) => {
+      watchStatus.className = "status err";
+      watchStatus.textContent = "Ошибка чтения базы: " + err.message;
+    });
+  </script>
+</body>
+</html>
